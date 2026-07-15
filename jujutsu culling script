@@ -845,4 +845,244 @@ TechniqueTab:CreateToggle({
             end
         end
     end
+}) 
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local AccessoryTab = Window:CreateTab("Accessory", 4483362458)
+
+local function giveAccessories()
+    local data = LocalPlayer:FindFirstChild("Data")
+    if not data then
+        data = Instance.new("Folder")
+        data.Name = "Data"
+        data.Parent = LocalPlayer
+    end
+
+    local inventory = data:FindFirstChild("Inventory")
+    if not inventory then
+        inventory = Instance.new("Folder")
+        inventory.Name = "Inventory"
+        inventory.Parent = data
+    end
+
+    -- Number Attributes (Amount = 1)
+    inventory:SetAttribute("HandWraps", 1)
+    inventory:SetAttribute("SorcererJacket", 1)
+    inventory:SetAttribute("TintedGlasses", 1)
+    inventory:SetAttribute("DarkCloak", 1)
+    inventory:SetAttribute("TodoJacket", 1)
+    inventory:SetAttribute("YujiVest", 1)
+    inventory:SetAttribute("YutaJacket", 1)
+    inventory:SetAttribute("JogoCoat", 1)
+	inventory:SetAttribute("SupremeClothing", 1)
+    Rayfield:Notify({
+        Title = "Accessories Added",
+        Content = "All accessories have been added!",
+        Duration = 3,
+        Image = 4483362458
+    })
+end
+
+AccessoryTab:CreateButton({
+    Name = "Give All Accessories",
+    Callback = function()
+        giveAccessories()
+    end
+}) 
+local CraftingTab = Window:CreateTab("Crafting Fighting Style", 4483362458)
+
+local function giveAxe()
+    local data = LocalPlayer:FindFirstChild("Data")
+    if not data then
+        data = Instance.new("Folder")
+        data.Name = "Data"
+        data.Parent = LocalPlayer
+    end
+
+    local inventory = data:FindFirstChild("Inventory")
+    if not inventory then
+        inventory = Instance.new("Folder")
+        inventory.Name = "Inventory"
+        inventory.Parent = data
+    end
+
+    -- Creates a Number Attribute named "Axe" with a value of 1
+    inventory:SetAttribute("Axe", 1)
+
+    Rayfield:Notify({
+        Title = "Crafting Item Added",
+        Content = "Axe has been added!",
+        Duration = 3,
+        Image = 4483362458
+    })
+end
+
+CraftingTab:CreateButton({
+    Name = "Give Axe",
+    Callback = function()
+        giveAxe()
+    end
+}) 
+local function giveCraftingItems()
+    local data = LocalPlayer:FindFirstChild("Data")
+    if not data then
+        data = Instance.new("Folder")
+        data.Name = "Data"
+        data.Parent = LocalPlayer
+    end
+
+    local inventory = data:FindFirstChild("Inventory")
+    if not inventory then
+        inventory = Instance.new("Folder")
+        inventory.Name = "Inventory"
+        inventory.Parent = data
+    end
+
+    -- Number Attributes (Amount = 1)
+    inventory:SetAttribute("Axe", 1)
+    inventory:SetAttribute("PlayfulCloud", 1)
+
+    Rayfield:Notify({
+        Title = "Crafting Items Added",
+        Content = "Axe and PlayfulCloud have been added!",
+        Duration = 3,
+        Image = 4483362458
+    })
+end
+
+CraftingTab:CreateButton({
+    Name = "Give Axe & Playful Cloud",
+    Callback = function()
+        giveCraftingItems()
+    end
+}) 
+-- Unreleased Tab
+local UnreleasedTab = Window:CreateTab("Unreleased", 4483362458)
+
+--// Techniques
+UnreleasedTab:CreateSection("Technique")
+
+UnreleasedTab:CreateButton({
+    Name = "Give Ten Shadows",
+    Callback = function()
+        giveTechnique("TenShadows")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Shrine",
+    Callback = function()
+        giveTechnique("Shrine")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Deadly Sentencing",
+    Callback = function()
+        giveTechnique("DeadlySentencing")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Disaster Flames",
+    Callback = function()
+        giveTechnique("DisasterFlames")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Homelander",
+    Callback = function()
+        giveTechnique("Homelander")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give All Unreleased Techniques",
+    Callback = function()
+        giveTechnique("TenShadows")
+        giveTechnique("Shrine")
+        giveTechnique("DeadlySentencing")
+        giveTechnique("DisasterFlames")
+        giveTechnique("Homelander")
+
+        Rayfield:Notify({
+            Title = "Techniques Added",
+            Content = "All unreleased techniques added!",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+})
+
+--// Fighting Styles
+UnreleasedTab:CreateSection("Fighting Style")
+
+UnreleasedTab:CreateButton({
+    Name = "Give Basic",
+    Callback = function()
+        giveFightingStyle("Basic")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Gavel",
+    Callback = function()
+        giveFightingStyle("Gavel")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Naginata",
+    Callback = function()
+        giveFightingStyle("Naginata")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give Revolver",
+    Callback = function()
+        giveFightingStyle("Revolver")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give All Unreleased Fighting Styles",
+    Callback = function()
+        giveFightingStyle("Basic")
+        giveFightingStyle("Gavel")
+        giveFightingStyle("Naginata")
+        giveFightingStyle("Revolver")
+
+        Rayfield:Notify({
+            Title = "Fighting Styles Added",
+            Content = "All unreleased fighting styles added!",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+})
+
+--// Domains
+UnreleasedTab:CreateSection("Domain")
+
+UnreleasedTab:CreateButton({
+    Name = "Give Malevolent Shrine",
+    Callback = function()
+        giveDomain("MalevolentShrine")
+    end
+})
+
+UnreleasedTab:CreateButton({
+    Name = "Give All Unreleased Domains",
+    Callback = function()
+        giveDomain("MalevolentShrine")
+
+        Rayfield:Notify({
+            Title = "Domain Added",
+            Content = "Malevolent Shrine added!",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
 })
